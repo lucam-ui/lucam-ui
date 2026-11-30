@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+	<!-- Accesibilidad -->
+	<link href="https://framework-gb.cdn.gob.mx/gm/accesibilidad/css/gobmx-accesibilidad.min.css" rel="stylesheet">
+	<meta charset="UTF-8">
+	<title> TecNM | Tuxtepec </title>
+	<meta name="author" content="TecNM">
+	<meta name="description" content="Plantilla para página del Tecnológico Nacional de México">
+	<meta name="keywords" content="TecNM, Instituto Tecnológico Nacional de México, Tec, Tecnológico Nacional de México" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+	<meta name="copyright" content="TecNM" />
+	<meta name="robots" content="ALL">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="icon" href="../../static/noticia/favicon/tecnm.ico"/>
+	
+	<!-- CSS Bootstrap -->
+	<link rel="stylesheet" href="../../static/noticia/assets/bootstrap/css/bootstrap.min.css">
+		
+	<!-- Mis estilos -->
+	<link rel="stylesheet" href="../../static/noticia/css/estilos.css">
+	
+	<!-- Iconos con Font Awesome -->
+	<link rel="stylesheet" href="../../static/noticia/assets/files/main/css/fa-svg-with-js.css">
+	<link rel="stylesheet" href="../../static/noticia/iconos/iconos.css">
+	
+	<!-- Para poder usar las fuentes en el css -->
+    <link rel="stylesheet" href="../../static/noticia/assets/files/main/css/estilo-compresion.min.css"> 
+    <link rel="stylesheet" href="../../static/noticia/assets/files/main/css/jssorStyle.css">  
+		
+    <link href="../../static/noticia/css/noticarrusel/slick-theme.css" rel="stylesheet" />
+    <link href="../../static/noticia/css/noticarrusel/slick.css" rel="stylesheet" />
+
+	<!-- Estilo del carrucel -->
+	<style> 
+		.sitios {
+			width: 50%;
+			margin: 0px auto;
+		}
+
+		.principal {
+			width: 100%;
+			/*height: 60vh;*/
+			margin: 0px 0px;
+			margin-bottom:0px;
+		}
+
+		.slick-slide {
+		  margin: 0px 0px;
+		}
+		
+		 .anexo > .slick-prev:before { /* Flecha azul - lado izquierdo */
+			background: url("../../static/noticia/flechas/izquierda_gris.png");
+			background-size: contain;
+			color: transparent;
+		}
+	   
+		 .anexo > .slick-next:before { /* Flecha azul - lado derecho */
+			background: url("../../static/noticia/flechas/derecha_gris.png");    
+			background-size: contain;
+			color: transparent;
+		}
+		 
+		 #noticias > .slick-prev:before { /* Flecha azul - lado izquierdo */
+			background: url("../../static/noticia/flechas/izquierda_azul.png");
+			background-size: contain;
+			color: transparent;
+		}
+	   
+		 #noticias > .slick-next:before { /* Flecha azul - lado derecho */
+			background: url("../../static/noticia/flechas/derecha_azul.png");    
+			background-size: contain;
+			color: transparent;
+		}
+
+		.slick-slide {
+		  transition: all ease-in-out .3s;
+		  opacity: 1;
+		}
+		
+		.slick-active {
+		  opacity: 1;
+		}
+
+		.slick-current {
+		  opacity: 1;
+		}
+		
+		
+	  .carousel-item {
+		  width:100vw;
+		  height: 60vh;
+		  min-height: 10%;
+		  background-size: contain;
+		  background-position: center;
+		  background-repeat: no-repeat;
+		  background: round;
+		}
+
+		.card-columns .card {
+		  display: inline-block;
+		  width: 100%;
+		}
+
+		.card-img-top {
+		  width: 100%;
+		  height: 200px !important; 
+		  border-top-left-radius: calc(0.25rem - 1px);
+		  border-top-right-radius: calc(0.25rem - 1px);
+		}
+
+		 @media (max-width: 400px) {
+			.carousel-item  {            
+				height: 30vh;            
+			}
+		}
+
+		@media (max-width: 500px) {
+			.carousel-item  {            
+				height: 25vh;            
+			}
+		}
+	</style>
+
+	<!-- Desface -->
+	<script src="https://code.jquery.com/jquery-3.2.1.js"></script>
+	<script>
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_noticias").fadeIn(1000);
+			},50);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface").fadeIn(1000);
+			},500);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_footer").fadeIn(1000);
+			},500);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_footer_gob").fadeIn(1000);
+			},1000);
+		});
+	</script>
+	
+	<!-- Sub Menú -->
+	<link rel="stylesheet" href="../../static/noticia/css/bootnavbar.css">
+	
+	<!-- Menú Fijo -->
+	<style>
+		#main_navbar,
+		#main_navbar2 {
+			width: 100%;
+		}
+
+		#barraGobmx,
+		.menuazul,
+		.menublanco {
+			position: fixed;
+		}
+
+		#barraGobmx {
+			top: 0px;
+			height: 60px;
+			z-index: 1001;
+		}
+
+		.menublanco {
+			top: 60px;
+			z-index: 1001;
+		}
+
+		.menuazul {
+			top: 100px;
+			z-index: 1000;
+		}
+
+		@media (max-width: 700px) {
+			.menublanco {
+				top: 57px;
+			}
+
+			.menuazul {
+				top: 85px;
+			}
+		}
+	</style>
+
+ 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+	<script>
+		posicionarMenu2();
+
+		$(window).scroll(function () {
+			posicionarMenu2();
+		});
+
+		function posicionarMenu2() {
+			var altura_del_header = $('#barraGobmx').outerHeight(true);
+			var altura_del_menu_blanco = $('#main_navbar2').outerHeight(true);
+			if ($(window).scrollTop() >= altura_del_header) {
+				$('#main_navbar2').addClass('menublanco');
+				$('.wrapper').css('margin-top', (altura_del_menu_blanco) + 'px');
+			} else {
+				$('#main_navbar2').removeClass('menublanco');
+			}
+		}
+
+		posicionarMenu();
+
+		$(window).scroll(function () {
+			posicionarMenu();
+		});
+
+		function posicionarMenu() {
+			var altura_del_menu_blanco = $('#main_navbar2').outerHeight(true);
+			var altura_del_menu = $('#main_navbar').outerHeight(true);
+			if ($(window).scrollTop() >= altura_del_menu_blanco) {
+				$('#main_navbar').addClass('menuazul');
+				$('.wrapper').css('margin-top', (altura_del_menu) + 'px');
+			} else {
+				$('#main_navbar').removeClass('menuazul');
+			}
+		}
+	</script>
+	
+	<!-- Traductor -->
+	<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+	<script type="text/javascript">
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement({
+				pageLanguage: 'es',
+				autoDisplay: false,
+				gaTrack: true,
+				gaId: 'wewe',
+				layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+			}, 'google_translate_element');
+		}
+	</script>
+	
+  </head>
+
+<body>
+	
+	<div class='contenido' style='width: 100%; max-width: 1900px; margin: auto;'></div>
+	
+	<!-- MENU GOBERNACIÓN -->
+		<nav class="navbar navbar-expand fixed-top" id="barraGobmx">
+
+			<a class="navbar-brand" href="https://www.gob.mx/" target="_blank">
+				<img src="https://framework-gb.cdn.gob.mx/landing/img/logoheader.svg" height="25"
+					alt="Gobierno de México">
+			</a>
+
+			<div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent">
+				<ul class="navbar-nav ml-auto">
+
+				</ul>
+			</div>
+
+		</nav>
+    
+	&nbsp;
+
+    <!-- Encabezado principal -->
+	<div class="u-noPaddingContainer contenedorGobierno">
+		<div class="container-cabecera">
+			
+			<div class="row no-gutters">
+				<div class="col-md-12" style="max-width:60%">
+					<div class="d-inline-block text-left" >
+
+						 <a href="https://www.gob.mx/sep" target="_blank" id="pleca_2">
+							<img loading='lazy' src="../../static/noticia/logos/educacion.png" alt="Educación" class="plecaGob gob" style="width: 250px; height: auto;">
+						 </a>
+						<a href="../../index.html"  id="pleca_3">
+							<img loading='lazy' src="../../static/noticia/logos/tecnm.jpg" alt="TecNM" class="plecaTECNM" style="width:20%;height:auto; min-width:80px" />
+						</a>
+					</div>
+				</div>
+			</div>
+
+			
+			<!-- Opciones de accesibilidad -->
+			<div class="contenedorAccesibilidad" style="top: 30%;">  
+				<div class="idiomas text-right">
+					<a href="https://globalpage-prod.webex.com/join?surl=https%3A%2F%2Fsignin.webex.com%2Fcollabs%2F%23%2Fmeetings%2Fjoinbynumber%3FTrackID%3D%26hbxref%3D%26goid%3Dattend-meeting" title="Microsoft Teams" target="_blank">
+
+						<img loading='lazy' style="height:5%;width:5%" src="../../static/noticia/encabezado/microsoft_teams.png" style="width: 100px; height: auto;" alt="MT">
+					</a>
+
+					<a href="https://login.microsoftonline.com/?whr=tecnm.mx" title="Correo Institucional" target="_blank">
+						<img loading='lazy' style="height:5%;width:5%" src="../../static/noticia/encabezado/correo-icono.png" alt="Buzón">
+					</a>
+
+					<a href="https://www.tuxtepec.tecnm.mx/documentos/academicos/media/noticia/pdf/Calendario_Academico_2019-2020.pdf" title="Calendario Académico" target="_blank">
+						<img loading='lazy' style="height:5%;width:5%" src="../../static/noticia/encabezado/calendario-icono.png" alt="Calendario Académico">
+					</a>
+					
+					<!-- Traductor -->
+						<a href='https://www.tuxtepec.tecnm.mx/documentos/academicos/index?idioma=mandarin#googtrans(es|zh-CN)'>
+							<img style='height:5%;width:5%' src="../../static/noticia/encabezado/china-icono.png"  title='Mandarín'
+								alt='Idioma Mandarín'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/documentos/academicos/index?idioma=ingles#googtrans(es|en)'>
+							<img style='height:5%;width:5%' src="../../static/noticia/encabezado/usa-icono.png" title='Inglés'
+								alt='Idioma Inglés'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/documentos/academicos/index?idioma=frances#googtrans(es|fr)'>
+							<img style='height:5%;width:5%' src="../../static/noticia/encabezado/francia-icono.png" title='Francés'
+								alt='Idioma Francés'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/documentos/academicos/index?idioma=espa%C3%83%C2%B1ol#googtrans(es|es)' class='mr-3'>
+							<img style='height:5%;width:5%' src="../../static/noticia/encabezado/mexico-icono.png" title='Español'
+								alt='Idioma Español'>
+						</a>
+					
+					<img loading='lazy' style="height:5%;width:5%;" title="Accesibilidad" src="../../static/noticia/encabezado/ojo-icono.png" alt="Débil Visual" />
+					
+					<a class="btn--accesibilidad contraste">
+						<svg  class="svg-inline--fa fa-adjust fa-w-16" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="adjust" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path  fill="#1B396A" d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z" ><title>Contraste</title></path></svg>
+					</a>
+					<a class="btn--accesibilidad aumentaLetra " title="Aumentar letra" style="color:#1B396A" >A+</a>
+					<a class="btn--accesibilidad reduceLetra" title="Disminuir letra"  style="color:#1B396A">A-</a>
+					<a class="btn--accesibilidad resetLetra" title="Restablecer tamaño"  style="color:#1B396A">A </a>
+				</div>
+			</div>
+
+        </div>
+    </div>
+	    
+
+
+	<!-- Menú Blanco -->		
+    <nav class="navbar navbar-expand-xl navbar-light bg-white" id="main_navbar2">
+        
+		<form action='https://www.tuxtepec.tecnm.mx/documentos/academicos/Buscar' class="navbar-brand ml-1" method='POST'>
+			<input class="w-100 h-100 border align-items-center" type="text" name='buscar' placeholder="Buscar" autocomplete='off' />
+			<input type="hidden" name="btn_busqueda" />
+		</form>
+		
+        <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span> Menú
+        </button>
+
+        <div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Alumnos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../../preguntas_frecuentes/index.html">Servicio Social</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../../preguntas_frecuentes/index.html">Titulación</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../../preguntas_frecuentes/index.html">Titulo y Cédula</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../../preguntas_frecuentes/index.html">Seguro a Estudiantes</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item"> 
+					<a class="nav-link active" href="index.html"> Académicos </a> 
+				</li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Egresados
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../../preguntas_frecuentes/index.html"> Egresados y Empleadores MCA</a>
+                        </li>
+					</ul>
+                </li>
+				
+ 			     <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Protección de Datos Personales
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                       <!--  <div class="dropdown-divider"></div>-->
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../privacidad/index.html">Avisos de Privacidad</a>
+				
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item" href="https://www.tecnm.mx/?vista=Proteccion_Datos_Personales">Infografia</a>
+                        </li>
+    				</ul>
+				<li class="nav-item"> 
+					<a class="nav-link active" href="../transparencia/index.html"> Transparencia TecNM </a> 
+				</li>
+				
+            </ul>
+        </div>
+		
+    </nav>
+			
+	<!-- Menú Azul  -->
+	<nav class="navbar navbar-expand-xl navbar-dark" style='background-color: #1B396A;' id="main_navbar">
+       
+		<button class="navbar-toggler border-0 text-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent2"
+            aria-controls="navbarSupportedContent2" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span> Menú Principal
+        </button>
+
+        <div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent2">
+            <ul class="navbar-nav mr-auto">
+				
+				<div class='d-none d-lg-block' id="tecnmblanco" style="visibility:hidden; ">
+					<img loading='lazy' alt="TecNM" style="width: 90px; height:auto;" src="../../static/noticia/logos/tecnm_menu.png"/>
+				</div>
+				
+				<li class="nav-item active">
+					<a class="nav-link" href="https://www.tuxtepec.tecnm.mx/documentos/academicos/\"> <span class="icon-home"></span></a>
+                </li> 
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Conócenos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../mision-vision/index.html">Misión y Visión</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../historia/index.html">Nuestra Historia</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../organigrama/index.html">Organigrama</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../repositorios/index.html">Repositorios</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="https://sway.office.com/WBIdjv5qL7RmPjZx?ref=Link">Bienestar Psicosocial</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../preguntas_frecuentes/index.html">Preguntas Frecuentes</a></li>
+						<li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../../noticia/historico_noticias.html">Historico de Noticias</a></li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="../../convocatorias/index.html">
+                        Admision
+                    </a>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       Carreras
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="text-black dropdown-item" href="../../carreras/index.html">Licenciaturas</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../../especialidades/index.html">Especialidades</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/administracion">Maestría en Administración</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/alimentos">Maestría en C. en Alimentos</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/economia">Maestría en Economía Social y Solidaria</a>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Investigación
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../../preguntas_frecuentes/index.html">Publicaciones</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Reglamentos
+                    </a>
+                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../reglamentos/index.html">Reglamentos Internos</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../administrativos/index.html">Documentos Administrativos</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        SGC
+                    </a>
+                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://view.genially.com/69e7dad61a4dc08b5b7e3845">Presentación SGC</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://sgc.tuxtepec.tecnm.mx/">Buzón de Quejas</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://www.youtube.com/watch?v=eDmV_ImEL8o">Tutorial Buzón de Quejas</a></li>
+                        </li>
+					</ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://portal.office.com/">
+                        E-Mail
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="../../preguntas_frecuentes/index.html">
+                        Moodle
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://elibro.net/es/lc/tuxtepec/login_usuario/">
+                        E-Libro
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://www.tecnm.mx/?vista=Certificacion">
+                        Certificación
+                    </a>
+                </li>
+				
+            </ul>
+        </div>
+		
+    </nav>
+
+		
+<div class="container mt-5">
+
+<h1 class="text-center mb-4">
+    Documentos Académicos
+</h1>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Documento</th>
+                <th>Archivo</th>
+                <th>Actualizado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            
+            <tr>
+                <td>
+                    Calendario Academico 2026-2027
+                </td>
+                <td class="text-center">
+                    <a href="../../media/documentos_institucionales/Calendario_Academico_TecNM_2026_2027_ZCpFNP3.pdf"
+                       target="_blank"
+                       class="btn btn-primary">
+                        Ver PDF
+                    </a>
+                </td>
+                <td>
+                    23/09/2026
+                </td>
+            </tr>
+
+            
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+
+		
+
+		<!-- contenido NOTICIAS -->
+
+		
+
+		
+		
+		 <!-- contenido por SIGUENOS -->
+		
+		
+
+
+		<!-- Sitios de Interés -->	
+		<div class='row w-100 justify-content-center bg-light pt-3 m-0'>
+			
+			<p class='display-2'> 
+				Sitios de Interés 
+			</p>
+		
+		</div>
+		<div class='row w-100 justify-content-center bg-light pt-3 m-0'>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href="../../preguntas_frecuentes/index.html" target='_blank'>
+					<img loading='lazy' src="../../static/noticia/interes/CONACYT.png" alt='CONACYT' title='CONACYT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='https://www.conricyt.mx/' target='_blank'>
+					<img loading='lazy' src="../../static/noticia/interes/CONRICYT.png" alt='CONRICYT' title='CONRICYT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='http://www.ifai.org.mx/' target='_blank'>
+					<img loading='lazy' src="../../static/noticia/interes/INAI.png" alt='INAI' title='INAI' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='http://consultapublicamx.inai.org.mx:8080/vut-web/?idSujetoObigadoParametro=10009&amp;idEntidadParametro=33&amp;idSectorParametro=21' target='_blank'>
+					<img loading='lazy' src="../../static/noticia/interes/PNT.png" alt='PNT' title='PNT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='https://www.tuxtepec.tecnm.mx/documentos/academicos/Dir_Posgrado' target='_blank'>
+					<img loading='lazy' src="../../static/noticia/interes/contraloria.png" alt='Dir_Posgrado' title='Dir_Posgrado' class='img-fluid' />
+				</a>
+			</div>
+	
+		</div>
+		
+		<br />
+
+	</div>
+	</div>
+<!-- Dirección y teléfono -->
+	<div id='desface_footer' style='display: none;'>
+	<footer class='border bg-tecnm footer'>
+		
+		<div class='row m-0 justify-content-center p-3'>
+			
+			<div class='h6 col-12 col-lg-3 text-center text-lg-left' style='line-height: 1.5;'>
+				
+				<p class='h5 font-weight-bold my-2 mt-lg-5'>
+					Dirección
+				</p>
+				<p>
+					Calzada Dr. Víctor Bravo Ahuja Num. 561, Col. Predio el Paraíso, C.P. 68350, San Juan Bautista Tuxtepec,Oaxaca
+				</p>
+				
+				<p class='h5 font-weight-bold mt-lg-5'>
+					Contacto
+				</p>
+				<p>
+					<div class='row'>
+						<div class='col-12'>
+							<p>Email: cyd_tuxtepec@tecnm.mx</p>
+						</div>
+						<div class='col-12'>
+							<p>Conmutador:  2878756191, 28752170, 2878751880 o 2878751044 Ext. 114</p>
+						</div>
+					</div>
+				</p>
+				
+			</div>
+        
+			<div class='h6 col-12 col-lg-3 text-center text-lg-left' style='line-height: 1.5;'>
+				<p class='h5 font-weight-bold my-2 mt-lg-5'>
+					Enlaces
+				</p>
+				<p>
+					<a style="color:#fff" href="http://portaltransparencia.gob.mx/buscador/search/search.do?method=begin">
+						Portal de Obligaciones de Transparencia
+					</a>
+					<br />
+                    <a style="color:#fff" href="http://inicio.ifai.org.mx/SitePages/ifai.aspx">INAI</a>
+					<br />
+		            <a style="color:#fff" href="mailto: cyd_tuxtepec@tecnm.mx">
+						Buzón de Sugerencias
+					</a>
+				</p>
+				
+				<p class='h5 font-weight-bold my-2'>
+					Número de visitas
+				</p>
+				
+			</div>
+		
+			<div class='h6 col-12 col-lg-6 '>
+				<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15170.139631747701!2d-96.1542564807017!3d18.09307316493281!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c3e686c7470de1%3A0x690a6c537368e656!2sTecNM%20-%20Campus%20Tuxtepec!5e0!3m2!1ses-419!2smx!4v1774467412427!5m2!1ses-419!2smx" width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+			
+			<div class='vh6 col-12 text-center' style='line-height: 1.5;'>
+				<!--© Copyright 2020 TecNM - Todos los Derechos Reservados-->
+				<br />
+				<a class='text-white' href='https://www.gob.mx/cms/uploads/attachment/file/328462/Proyecto_Aviso_Privacidad_TecNM_16052018.pdf' target='_blank'> Aviso de Privacidad </a>
+				<br />
+				Última actualización: 15/01/2025
+			</div>
+			
+		</div>
+		
+	</footer>
+	</div>
+	
+	<!-- Opciones de Accesibilidad -->
+	<script src="../../static/noticia/assets/files/main/js/index.onload.js"></script>
+	
+	<!-- Twitter -->
+	<script id='twitter-wjs' src='https://platform.twitter.com/widgets.js'></script>
+	
+	<!-- Banner -->
+	<script src="../../static/noticia/assets/web/assets/jquery/jquery.min.js"></script>
+	<script src="../../static/noticia/assets/bootstrap/js/bootstrap.min.js"></script>
+	
+	<!-- Configuración de los carrucel -->
+	<script> 
+		$(document).on('ready', function () {
+		
+			$('.one-time').slick({
+              dots: true,
+              infinite: true,
+              speed: 500,
+              slidesToShow: 1,
+              adaptiveHeight: true,
+              adaptiveWidth: true,
+              autoplay: true,
+              autoplaySpeed: 6000,
+              arrows: false,
+              fade: true,
+              pauseOnHover: true
+			});
+
+			$('.center').slick({
+              dots: false,
+              infinite: true,
+              arrows: true,
+              autoplay: true,
+              autoplaySpeed: 4000,
+              centerMode: false,
+              centerPadding: '0px',
+              slidesToShow: 4,
+              responsive: [{
+                    breakpoint: 768,
+                    settings: {
+                        //arrows: false,
+                        centerMode: true,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                },{
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        centerMode: true,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                }
+              ]
+			});
+
+			$('.anexo').slick({
+              dots: false, // puntos
+              infinite: true, 
+              arrows: true, // flechas
+              autoplay: true,
+              autoplaySpeed: 3500,
+              slidesToShow: 4,
+              pauseOnHover: true,
+              responsive: [{
+                    breakpoint: 768,
+                    settings: {
+                        //arrows: false,
+                        slidesToShow: 2
+                    }
+                },{
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                }
+              ]
+			});
+		});
+	</script>
+	
+	<script src="../../static/noticia/js/noticarrusel/slick.js"></script>
+
+	<script src="https://framework-gb.cdn.gob.mx/gm/accesibilidad/js/gobmx-accesibilidad.min.js"></script>
+    
+	<!-- Menú Azul - Permite el desglose -->
+	<script src="../../static/noticia/js/bootnavbar.js"></script>
+    <script>
+        $(function () {
+            $('#main_navbar').bootnavbar({
+                //option
+                //animation: false
+            });
+        })
+    </script>
+
+	<!-- GOB MX -->
+	<script
+	  src="https://cdn.tecnm.mx/files/main/Framework/gobmx-integration.js"
+	  data-tecnm-header="#barraGobmx"
+	  data-tecnm-footer="#footer2-7"
+	></script>
+	<script src="https://framework-gb.cdn.gob.mx/gobmx.js" defer></script>
+	
+  </body>
+</html>

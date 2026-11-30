@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+	<!-- Accesibilidad -->
+	<link href="https://framework-gb.cdn.gob.mx/gm/accesibilidad/css/gobmx-accesibilidad.min.css" rel="stylesheet">
+	<meta charset="UTF-8">
+	<title> TecNM | Tuxtepec </title>
+	<meta name="author" content="TecNM">
+	<meta name="description" content="Plantilla para página del Tecnológico Nacional de México">
+	<meta name="keywords" content="TecNM, Instituto Tecnológico Nacional de México, Tec, Tecnológico Nacional de México" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+	<meta name="copyright" content="TecNM" />
+	<meta name="robots" content="ALL">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="icon" href="../static/noticia/favicon/tecnm.ico"/>
+	
+	<!-- CSS Bootstrap -->
+	<link rel="stylesheet" href="../static/noticia/assets/bootstrap/css/bootstrap.min.css">
+		
+	<!-- Mis estilos -->
+	<link rel="stylesheet" href="../static/noticia/css/estilos.css">
+	
+	<!-- Iconos con Font Awesome -->
+	<link rel="stylesheet" href="../static/noticia/assets/files/main/css/fa-svg-with-js.css">
+	<link rel="stylesheet" href="../static/noticia/iconos/iconos.css">
+	
+	<!-- Para poder usar las fuentes en el css -->
+    <link rel="stylesheet" href="../static/noticia/assets/files/main/css/estilo-compresion.min.css"> 
+    <link rel="stylesheet" href="../static/noticia/assets/files/main/css/jssorStyle.css">  
+		
+    <link href="../static/noticia/css/noticarrusel/slick-theme.css" rel="stylesheet" />
+    <link href="../static/noticia/css/noticarrusel/slick.css" rel="stylesheet" />
+
+	<!-- Estilo del carrucel -->
+	<style> 
+		.sitios {
+			width: 50%;
+			margin: 0px auto;
+		}
+
+		.principal {
+			width: 100%;
+			/*height: 60vh;*/
+			margin: 0px 0px;
+			margin-bottom:0px;
+		}
+
+		.slick-slide {
+		  margin: 0px 0px;
+		}
+		
+		 .anexo > .slick-prev:before { /* Flecha azul - lado izquierdo */
+			background: url("../static/noticia/flechas/izquierda_gris.png");
+			background-size: contain;
+			color: transparent;
+		}
+	   
+		 .anexo > .slick-next:before { /* Flecha azul - lado derecho */
+			background: url("../static/noticia/flechas/derecha_gris.png");    
+			background-size: contain;
+			color: transparent;
+		}
+		 
+		 #noticias > .slick-prev:before { /* Flecha azul - lado izquierdo */
+			background: url("../static/noticia/flechas/izquierda_azul.png");
+			background-size: contain;
+			color: transparent;
+		}
+	   
+		 #noticias > .slick-next:before { /* Flecha azul - lado derecho */
+			background: url("../static/noticia/flechas/derecha_azul.png");    
+			background-size: contain;
+			color: transparent;
+		}
+
+		.slick-slide {
+		  transition: all ease-in-out .3s;
+		  opacity: 1;
+		}
+		
+		.slick-active {
+		  opacity: 1;
+		}
+
+		.slick-current {
+		  opacity: 1;
+		}
+		
+		
+	  .carousel-item {
+		  width:100vw;
+		  height: 60vh;
+		  min-height: 10%;
+		  background-size: contain;
+		  background-position: center;
+		  background-repeat: no-repeat;
+		  background: round;
+		}
+
+		.card-columns .card {
+		  display: inline-block;
+		  width: 100%;
+		}
+
+		.card-img-top {
+		  width: 100%;
+		  height: 200px !important; 
+		  border-top-left-radius: calc(0.25rem - 1px);
+		  border-top-right-radius: calc(0.25rem - 1px);
+		}
+
+		 @media (max-width: 400px) {
+			.carousel-item  {            
+				height: 30vh;            
+			}
+		}
+
+		@media (max-width: 500px) {
+			.carousel-item  {            
+				height: 25vh;            
+			}
+		}
+	</style>
+
+	<!-- Desface -->
+	<script src="https://code.jquery.com/jquery-3.2.1.js"></script>
+	<script>
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_noticias").fadeIn(1000);
+			},50);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface").fadeIn(1000);
+			},500);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_footer").fadeIn(1000);
+			},500);
+		});
+		$(document).ready(function() {
+			setTimeout(function() {
+				$("#desface_footer_gob").fadeIn(1000);
+			},1000);
+		});
+	</script>
+	
+	<!-- Sub Menú -->
+	<link rel="stylesheet" href="../static/noticia/css/bootnavbar.css">
+	
+	<!-- Menú Fijo -->
+	<style>
+		#main_navbar,
+		#main_navbar2 {
+			width: 100%;
+		}
+
+		#barraGobmx,
+		.menuazul,
+		.menublanco {
+			position: fixed;
+		}
+
+		#barraGobmx {
+			top: 0px;
+			height: 60px;
+			z-index: 1001;
+		}
+
+		.menublanco {
+			top: 60px;
+			z-index: 1001;
+		}
+
+		.menuazul {
+			top: 100px;
+			z-index: 1000;
+		}
+
+		@media (max-width: 700px) {
+			.menublanco {
+				top: 57px;
+			}
+
+			.menuazul {
+				top: 85px;
+			}
+		}
+	</style>
+
+ 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+	<script>
+		posicionarMenu2();
+
+		$(window).scroll(function () {
+			posicionarMenu2();
+		});
+
+		function posicionarMenu2() {
+			var altura_del_header = $('#barraGobmx').outerHeight(true);
+			var altura_del_menu_blanco = $('#main_navbar2').outerHeight(true);
+			if ($(window).scrollTop() >= altura_del_header) {
+				$('#main_navbar2').addClass('menublanco');
+				$('.wrapper').css('margin-top', (altura_del_menu_blanco) + 'px');
+			} else {
+				$('#main_navbar2').removeClass('menublanco');
+			}
+		}
+
+		posicionarMenu();
+
+		$(window).scroll(function () {
+			posicionarMenu();
+		});
+
+		function posicionarMenu() {
+			var altura_del_menu_blanco = $('#main_navbar2').outerHeight(true);
+			var altura_del_menu = $('#main_navbar').outerHeight(true);
+			if ($(window).scrollTop() >= altura_del_menu_blanco) {
+				$('#main_navbar').addClass('menuazul');
+				$('.wrapper').css('margin-top', (altura_del_menu) + 'px');
+			} else {
+				$('#main_navbar').removeClass('menuazul');
+			}
+		}
+	</script>
+	
+	<!-- Traductor -->
+	<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+	<script type="text/javascript">
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement({
+				pageLanguage: 'es',
+				autoDisplay: false,
+				gaTrack: true,
+				gaId: 'wewe',
+				layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+			}, 'google_translate_element');
+		}
+	</script>
+	
+  </head>
+
+<body>
+	
+	<div class='contenido' style='width: 100%; max-width: 1900px; margin: auto;'></div>
+	
+	<!-- MENU GOBERNACIÓN -->
+		<nav class="navbar navbar-expand fixed-top" id="barraGobmx">
+
+			<a class="navbar-brand" href="https://www.gob.mx/" target="_blank">
+				<img src="https://framework-gb.cdn.gob.mx/landing/img/logoheader.svg" height="25"
+					alt="Gobierno de México">
+			</a>
+
+			<div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent">
+				<ul class="navbar-nav ml-auto">
+
+				</ul>
+			</div>
+
+		</nav>
+    
+	&nbsp;
+
+    <!-- Encabezado principal -->
+	<div class="u-noPaddingContainer contenedorGobierno">
+		<div class="container-cabecera">
+			
+			<div class="row no-gutters">
+				<div class="col-md-12" style="max-width:60%">
+					<div class="d-inline-block text-left" >
+
+						 <a href="https://www.gob.mx/sep" target="_blank" id="pleca_2">
+							<img loading='lazy' src="../static/noticia/logos/educacion.png" alt="Educación" class="plecaGob gob" style="width: 250px; height: auto;">
+						 </a>
+						<a href="../index.html"  id="pleca_3">
+							<img loading='lazy' src="../static/noticia/logos/tecnm.jpg" alt="TecNM" class="plecaTECNM" style="width:20%;height:auto; min-width:80px" />
+						</a>
+					</div>
+				</div>
+			</div>
+
+			
+			<!-- Opciones de accesibilidad -->
+			<div class="contenedorAccesibilidad" style="top: 30%;">  
+				<div class="idiomas text-right">
+					<a href="https://globalpage-prod.webex.com/join?surl=https%3A%2F%2Fsignin.webex.com%2Fcollabs%2F%23%2Fmeetings%2Fjoinbynumber%3FTrackID%3D%26hbxref%3D%26goid%3Dattend-meeting" title="Microsoft Teams" target="_blank">
+
+						<img loading='lazy' style="height:5%;width:5%" src="../static/noticia/encabezado/microsoft_teams.png" style="width: 100px; height: auto;" alt="MT">
+					</a>
+
+					<a href="https://login.microsoftonline.com/?whr=tecnm.mx" title="Correo Institucional" target="_blank">
+						<img loading='lazy' style="height:5%;width:5%" src="../static/noticia/encabezado/correo-icono.png" alt="Buzón">
+					</a>
+
+					<a href="https://www.tuxtepec.tecnm.mx/historia/media/noticia/pdf/Calendario_Academico_2019-2020.pdf" title="Calendario Académico" target="_blank">
+						<img loading='lazy' style="height:5%;width:5%" src="../static/noticia/encabezado/calendario-icono.png" alt="Calendario Académico">
+					</a>
+					
+					<!-- Traductor -->
+						<a href='https://www.tuxtepec.tecnm.mx/historia/index?idioma=mandarin#googtrans(es|zh-CN)'>
+							<img style='height:5%;width:5%' src="../static/noticia/encabezado/china-icono.png"  title='Mandarín'
+								alt='Idioma Mandarín'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/historia/index?idioma=ingles#googtrans(es|en)'>
+							<img style='height:5%;width:5%' src="../static/noticia/encabezado/usa-icono.png" title='Inglés'
+								alt='Idioma Inglés'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/historia/index?idioma=frances#googtrans(es|fr)'>
+							<img style='height:5%;width:5%' src="../static/noticia/encabezado/francia-icono.png" title='Francés'
+								alt='Idioma Francés'>
+						</a>
+						<a href='https://www.tuxtepec.tecnm.mx/historia/index?idioma=espa%C3%83%C2%B1ol#googtrans(es|es)' class='mr-3'>
+							<img style='height:5%;width:5%' src="../static/noticia/encabezado/mexico-icono.png" title='Español'
+								alt='Idioma Español'>
+						</a>
+					
+					<img loading='lazy' style="height:5%;width:5%;" title="Accesibilidad" src="../static/noticia/encabezado/ojo-icono.png" alt="Débil Visual" />
+					
+					<a class="btn--accesibilidad contraste">
+						<svg  class="svg-inline--fa fa-adjust fa-w-16" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="adjust" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path  fill="#1B396A" d="M8 256c0 136.966 111.033 248 248 248s248-111.034 248-248S392.966 8 256 8 8 119.033 8 256zm248 184V72c101.705 0 184 82.311 184 184 0 101.705-82.311 184-184 184z" ><title>Contraste</title></path></svg>
+					</a>
+					<a class="btn--accesibilidad aumentaLetra " title="Aumentar letra" style="color:#1B396A" >A+</a>
+					<a class="btn--accesibilidad reduceLetra" title="Disminuir letra"  style="color:#1B396A">A-</a>
+					<a class="btn--accesibilidad resetLetra" title="Restablecer tamaño"  style="color:#1B396A">A </a>
+				</div>
+			</div>
+
+        </div>
+    </div>
+	    
+
+
+	<!-- Menú Blanco -->		
+    <nav class="navbar navbar-expand-xl navbar-light bg-white" id="main_navbar2">
+        
+		<form action='https://www.tuxtepec.tecnm.mx/historia/Buscar' class="navbar-brand ml-1" method='POST'>
+			<input class="w-100 h-100 border align-items-center" type="text" name='buscar' placeholder="Buscar" autocomplete='off' />
+			<input type="hidden" name="btn_busqueda" />
+		</form>
+		
+        <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span> Menú
+        </button>
+
+        <div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Alumnos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../preguntas_frecuentes/index.html">Servicio Social</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../preguntas_frecuentes/index.html">Titulación</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../preguntas_frecuentes/index.html">Titulo y Cédula</a></li>
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item"  href="../preguntas_frecuentes/index.html">Seguro a Estudiantes</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item"> 
+					<a class="nav-link active" href="../documentos/academicos/index.html"> Académicos </a> 
+				</li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Egresados
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../preguntas_frecuentes/index.html"> Egresados y Empleadores MCA</a>
+                        </li>
+					</ul>
+                </li>
+				
+ 			     <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="index.html#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Protección de Datos Personales
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                       <!--  <div class="dropdown-divider"></div>-->
+						<li class="nav-item dropdown">
+							<a class="dropdown-item" href="../documentos/privacidad/index.html">Avisos de Privacidad</a>
+				
+                        <li class="nav-item dropdown">
+							<a class="dropdown-item" href="https://www.tecnm.mx/?vista=Proteccion_Datos_Personales">Infografia</a>
+                        </li>
+    				</ul>
+				<li class="nav-item"> 
+					<a class="nav-link active" href="../documentos/transparencia/index.html"> Transparencia TecNM </a> 
+				</li>
+				
+            </ul>
+        </div>
+		
+    </nav>
+			
+	<!-- Menú Azul  -->
+	<nav class="navbar navbar-expand-xl navbar-dark" style='background-color: #1B396A;' id="main_navbar">
+       
+		<button class="navbar-toggler border-0 text-white" type="button" data-toggle="collapse" data-target="#navbarSupportedContent2"
+            aria-controls="navbarSupportedContent2" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span> Menú Principal
+        </button>
+
+        <div class="collapse navbar-collapse pl-5 pl-lx-0" id="navbarSupportedContent2">
+            <ul class="navbar-nav mr-auto">
+				
+				<div class='d-none d-lg-block' id="tecnmblanco" style="visibility:hidden; ">
+					<img loading='lazy' alt="TecNM" style="width: 90px; height:auto;" src="../static/noticia/logos/tecnm_menu.png"/>
+				</div>
+				
+				<li class="nav-item active">
+					<a class="nav-link" href="https://www.tuxtepec.tecnm.mx/historia/\"> <span class="icon-home"></span></a>
+                </li> 
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Conócenos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../mision-vision/index.html">Misión y Visión</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="index.html">Nuestra Historia</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../organigrama/index.html">Organigrama</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../repositorios/index.html">Repositorios</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="https://sway.office.com/WBIdjv5qL7RmPjZx?ref=Link">Bienestar Psicosocial</a></li>
+                        <li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../preguntas_frecuentes/index.html">Preguntas Frecuentes</a></li>
+						<li class="nav-item dropdown">
+						    <a class="dropdown-item" href="../noticia/historico_noticias.html">Historico de Noticias</a></li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="../convocatorias/index.html">
+                        Admision
+                    </a>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       Carreras
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+						<li class="nav-item dropdown">
+							<a class="text-black dropdown-item" href="../carreras/index.html">Licenciaturas</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../especialidades/index.html">Especialidades</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/administracion">Maestría en Administración</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/alimentos">Maestría en C. en Alimentos</a></li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://maestrias.tuxtepec.tecnm.mx/economia">Maestría en Economía Social y Solidaria</a>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Investigación
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../preguntas_frecuentes/index.html">Publicaciones</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Reglamentos
+                    </a>
+                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../documentos/reglamentos/index.html">Reglamentos Internos</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="../documentos/administrativos/index.html">Documentos Administrativos</a></li>
+                        </li>
+					</ul>
+                </li>
+				
+				<li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle font-weight-bold" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        SGC
+                    </a>
+                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://view.genially.com/69e7dad61a4dc08b5b7e3845">Presentación SGC</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://sgc.tuxtepec.tecnm.mx/">Buzón de Quejas</a></li>
+                        </li>
+						<li class="nav-item dropdown">
+						    <a class="text-black dropdown-item" href="https://www.youtube.com/watch?v=eDmV_ImEL8o">Tutorial Buzón de Quejas</a></li>
+                        </li>
+					</ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://portal.office.com/">
+                        E-Mail
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="../preguntas_frecuentes/index.html">
+                        Moodle
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://elibro.net/es/lc/tuxtepec/login_usuario/">
+                        E-Libro
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link active font-weight-bold" href="https://www.tecnm.mx/?vista=Certificacion">
+                        Certificación
+                    </a>
+                </li>
+				
+            </ul>
+        </div>
+		
+    </nav>
+
+		
+    <h3 class="text-center"> NUESTRA HISTORIA</h3>
+    <br>
+    <div style="text-align: center;">
+    <img src="../static/noticia/panoramic/ittux_historia.jpg" alt="Historia" style="width: 800px; height: auto;">
+    </div>
+    <br><br>
+    <div class="table-responsive" >
+    <table class="table-bordered">
+            <tr>
+            <th>AÑO</th>
+            <th>FOTO DEL AÑO</th>
+            <th tyle="width: 40%;">EVENTO RELEVANTE</th>
+            </tr>
+    
+            <tr>
+            <td>1975</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/1975_QkxTGQm.jpg" alt="1975" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>Después de la inundación de 1944, el Gobierno Federal implementó diferentes mecanismos de apoyo a la región, dando como resultado la Comisión del Papaloapan (CODELPA) cuyas obras de infraestructura y beneficio social imprimieron a la cuenca del río Papaloapan una acelerada dinámica de desarrollo.Tuxtepec se convierte en un punto de confluencia entre el Sur y Centro de la República. 
+
+
+Entre otros factores, el sector educativo logró una consolidación estructural cuya oferta de estudios era única en la región, ello fue resultado de la fructífera e incansable labor del Tuxtepecano, Dr. Víctor Bravo Ahuja. Por la creciente población escolar de alumnos del nivel medio-superior, nació la necesidad de contar con instituciones del nivel superior de la zona.
+
+-El 19 de Septiembre se crea el Instituto Tecnológico de Tuxtepec, con el objetivo de formar profesionales técnicos en el área industrial y de servicios, constituyendo así una respuesta a las necesidades sociales de educación profesional.
+
+-El Instituto Tecnológico de Tuxtepec inicia sus actividades en el Centro de Estudios Científicos y Tecnológicos No. 107 (CECyTE No. 107) ahora CBTis No. 107.
+
+-Se inician actividades con cuatro carreras: Ingeniería Civil en Desarrollo de la Comunidad, Ingeniería Electromecánica, Licenciatura en Contaduría Pública y Licenciatura en Administración de Empresas.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1976</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/1976_yPvONGn.jpg" alt="1976" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>Se Inician actividades en su nueva instalación, ubicada en Av. Dr. Víctor Bravo Ahuja S/N, Colonia 5 de Mayo contando en ese entonces con un área de 24 hectáreas, donadas por el Sr. Pedro Bravo Monsalve y destinadas exclusivamente a la infraestructura física del instituto.
+
+-El personal adscrito al plantel era de 45 personas, de la cuales 23 fueron docentes, 20 no docentes y 2 directivos</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1978</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/WhatsApp_Image_2026-09-23_at_11.20.01_AM.jpeg" alt="1978" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Se oferta la carrera de Ingeniería Bioquímica.
+
+-El crecimiento de la población estudiantil se debe a la oferta educativa que ha ofrecido el Instituto a lo largo de los años.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1979</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/1976.jpg" alt="1979" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>Egresa la primera generación con 26 alumnos que obtienen su carta de pasantes.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1991</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/images.jfif" alt="1991" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>Se oferta la carrera de Licenciatura en Informática.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1993</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/56080_1.jpg" alt="1993" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>La institución fue aceptada como miembro de la ANUIES (Asociación Nacional de Universidades e Instituciones de Nivel Superior), a consecuencia de haber cumplido con los requisitos establecidos de orden académico y de población estudiantil.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>1995</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin.jpg" alt="1995" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Se cuenta con la infraestructura necesaria para atender la creciente demanda de alumnos, como son 19 edificios para las diferentes áreas de apoyo a la docencia: 29 aulas, 6 laboratorios, 2 talleres, 3 espacios físicos deportivos, 1 salón de danza, 1 edificio para la administración de la docencia, 1 edificio administrativo y servicios de apoyo docente. Además de una Sala de Titulación, un centro de cómputo y un laboratorio de computo.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2000</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_0djYINK.jpg" alt="2000" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En febrero y agosto se crearon las carreras de Ingeniería en Sistemas Computacionales e Ingeniería Electrónica respectivamente.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2003</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_bZ2qnue.jpg" alt="2003" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Se crea la maestría en Ciencias en Alimentos la cual está incorporada al Padrón Nacional de Posgrado de Calidad (PNPC) del CONACYT.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2006</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_o4KFyvY.jpg" alt="2006" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-El Instituto Mexicano de Normalización y Certificación A.C., le otorgó al Instituto Tecnológico de Tuxtepec el certificado de calidad ISO:9001:2008/NMX-CC-9001:IMNC-2008 de su proceso académico el cual incluye desde la inscripción hasta la titulación.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2009</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_UCj7Ymz.jpg" alt="2009" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Sea crea la carrera de Ingeniería en Gestión Empresarial.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2010</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_RYY6YQa.jpg" alt="2010" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Se crean las carreras en Ingeniería Informática y la carrera de Contador Público.
+
+-El Instituto obtiene la Certificación del Modelo de Equidad de Género, el cual, establece el compromiso de promover la igualdad de oportunidades en el acceso y promoción al empleo, la prevención del hostigamiento sexual y la no discriminación entre hombres y mujeres; a través del desarrollo de acciones afirmativas y/o a favor del personal, con el propósito de mantener un ambiente de trabajo armonioso y favorecer la equidad de Género.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2011</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_hLKuI31.jpg" alt="2011" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-El ITTux abre su cuenta oficial en la Red Social Facebook</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2013</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_ahIYQ5n.jpg" alt="2013" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Se encuentran registrados 8,615 egresados de las diversas licenciaturas.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2015</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_KtzaWgS.jpg" alt="2015" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Durante el mes de Agosto comienzan las obras para la construcción del segundo piso del Centro de Cómputo del Instituto.
+
+-Durante el mes de Diciembre todos los integrantes de la Maestría en Ciencias en Alimentos del ITTux logran el nivel de CONSOLIDADO que ofrece el Consejo de Ciencia y Tecnología.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2016</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_7HrN4y3.jpg" alt="2016" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Durante el mes de Septiembre el Instituto abre su cuenta en la red Social Twitter.
+
+-Durante el mes de Noviembre el equipo conformado por dos Maestros y un alumno de la Carrera de Ingeniería Electromecánica del ITTux Patentan el &quot;Control Ahorrador de Energía para Máquinas de Soldadura”.
+
+-Durante el mes de Diciembre se recibe la Donación de 814,000 USD en Licencias de Software ETAP para equipos de cómputo destinados al uso de los alumnos de la Carrera de Ingeniería Electromecánica del Instituto.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2017</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_Bp8mPUi.jpg" alt="2017" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En Agosto se presenta oficialmente la autorización de la Maestría en Administración.
+
+-En Septiembre el ITTux envía a una Brigada de Apoyo Técnico con ayuda humanitaria, dicha comitiva se conformó por maestros y estudiantes de la Carrera de Ingeniería Civil a las zonas siniestradas del Istmo de Tehuantepec dañadas por el sismo.
+
+-En Noviembre el equipo conformado por dos Maestros y un alumno de la Carrera de Ingeniería Electromecánica del ITTux Patentan el &quot;Sistema de Control Inalámbrico para Regulación de Corriente en Máquinas de Soldar con Transformador&quot;.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2018</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_cUvWJH1.jpg" alt="2018" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Durante el mes de Marzo se recibió la visita del Director General del TecNM, Mtro. Manuel Quintero Quintero quien presidió la Ceremonia de Graduación # 76.
+
+-En el mes de Marzo el Instituto Tecnológico de Tuxtepec, recibe oficialmente las escrituras del predio donde se ubica actualmente.
+
+-Durante el mes de Junio comienza a funcionar el sistema Sabatino.
+
+-En Agosto se realizan los primeros exámenes de Selección para aspirantes a la Maestría en Administración.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2019</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_tvj6rlt.jpg" alt="2019" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-Durante el mes de Septiembre el Tecnológico de Tuxtepec se une a la Red Social Instangram como ittux2019.
+
+-Durante el mes de Octubre se entrega oficialmente el Nuevo Autobús destinado a viajes de estudio para el alumnado.
+
+- Durante el mes de Noviembre la cuenta Oficial de Facebook del Instituto alcanza los 15,000 seguidores.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2020</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_FrYacfG.jpg" alt="2020" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En Febrero se presenció la primera floración de algunas accesiones resguardadas en el banco de conservación de Germoplasma del género Vanilla, pertenecientes a la Colección de vainillas del TecNM campus Tuxtepec.
+
+-En el mes de Abril se recibió la donación de una impresora 3D por parte de los Drs. Viviana Murillo Vega y Francisco Rodríguez Illana de la clínica de Nefrología y Hemodiálisis de la Cuenca, S.A. de C.V. para el proyecto de elaboración de caretas.
+
+-Durante el mes de Noviembre el equipo integrado por Hugo Cobos, Jorge Alberto García y Luz Melissa Martínez todos estudiantes de la especialidad de Ingeniería en Sistemas Computacionales, participarán en en el Concurso Nacional de Programación CODING CUP TECNM 2020 organizado por el Instituto Tecnológico Superior del Sur de Guanajuato el día 6 de Noviembre de manera Virtual.
+
+-Durante el mes de Diciembre se recibieron equipos de cómputo nuevos, para equipar el laboratorio SC3 del Laboratorio de Cómputo del Tecnológico Nacional de México Campus Tuxtepec.
+
+-En Diciembre se celebra el Congreso Internacional FreeSecurity en versión virtual.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2021</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_Pwi1DBb.jpg" alt="2021" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En Abril las instalaciones del Tecnológico Nacional de México Campus Tuxtepec, fueron sede de la campaña de vacunación contra el Covid-19.
+
+-También en Abril se inauguraron tres sistemas de riego establecidos en diferentes parcelas de pequeños productores de vainilla de la comunidad de Loma San Rafael perteneciente al Municipio de San Juan Bautista Valle Nacional, Oax.
+
+-Así mismo en Abril se entregaron los reconocimientos a estudiantes que participaron en la Cumbre Estudiantil de Negocios e Innovación Tecnológica para la Activación Económica 2021.
+
+-En Noviembre alumnos de la Maestría en Ciencias en Alimentos y Licenciatura en Ingeniería Bioquímica representaron a nuestro TecNM/Instituto Tecnológico de Tuxtepec en el Latin Food 8th Food Science, Biotechnology &amp; Safety Congress, organizado por la Asociación Mexicana de Ciencias de los Alimentos, AMECA, A.C. Mexican Association of Food Science, en la ciudad de Puerto Vallarta, Jalisco, México.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2022</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_9bWYJmv.jpg" alt="2022" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En el mes de Agosto arrancaron las actividades en el TecNM campus Tuxtepec del sistema escolarizado sabatino.
+
+-Durante el mes de Octubre se inauguró el Congreso Nacional de Ingenierías Electromecánica y Electrónica (CONAIEEM).
+
+-Durante el mes de Noviembre se lleva a cabo el Congreso Internacional FreeSecurity en formato presencial y la Expo Electrónica.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2023</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_apP6Mt3.jpg" alt="2023" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En el mes de Octubre se celebra el XX ANIVERSARIO de la Maestraía en Ciencias en Alimentos.
+
+-Durate el mes de Noviembre se continúa con el equipamiento de las diversas áreas Académicas del TecNM-Tuxtepec. Por otro lado un grupo de estudiantes del TecNM-Tuxtepec participan en la Etapa Nacional de INNOVATECNM</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2024</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/Comodin_TC5IpXX.jpg" alt="2024" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>-En Marzo TECNM TUXTEPEC CONQUISTA MEDALLA DE PLATA EN EL I-FEST 2024 DE TÚNEZ. los estudiantes PAOLA ESTEFANÍA FLORES DURÁN Y JESÚS JAVIER MORÁN PULGARÓN, su ingenio y dedicación brillaron en Túnez.
+
+-En el mes de Agosto se aperturó la carrera de Ingeniería en Desarrollo de Aplicaciones.
+
+-Durante el mes de Octubre el TecNM - Tuxtepec se convierte en la Sede del IX Encuentro Regional de Escoltas y Bandas de Guerra del Tecnológico Nacional de México.
+
+-En Noviembre se logra el 2do Lugar a Nivel Nacional en el INNOVATecNM en la Categoría Ideas Creativas con el proyecto Museo Virtual.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+            <tr>
+            <td>2025</td>
+            <td>
+                <img src="../media/noticia/static/noticia/panoramic/50Aniv.jpg" alt="2025" style="width: 350px; height: auto; display: block; margin-bottom: 20px;">
+            </td>
+            <td>
+                
+                    <p>- Durante el Mes de septiembre el TecNM Tuxtepec cumple su 50 Aniversario y se realizar una gran celebracion en la explanada del Instituto, develando las letras conmemorativas ITTux en una de las jardineras del Edifiicio Academico.</p>
+                
+                
+                
+                
+                
+
+            </td>
+            </tr>
+    
+    </table>
+    </div>
+
+
+		
+
+		<!-- contenido NOTICIAS -->
+
+		
+
+		
+		
+		 <!-- contenido por SIGUENOS -->
+		
+		
+
+
+		<!-- Sitios de Interés -->	
+		<div class='row w-100 justify-content-center bg-light pt-3 m-0'>
+			
+			<p class='display-2'> 
+				Sitios de Interés 
+			</p>
+		
+		</div>
+		<div class='row w-100 justify-content-center bg-light pt-3 m-0'>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href="../preguntas_frecuentes/index.html" target='_blank'>
+					<img loading='lazy' src="../static/noticia/interes/CONACYT.png" alt='CONACYT' title='CONACYT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='https://www.conricyt.mx/' target='_blank'>
+					<img loading='lazy' src="../static/noticia/interes/CONRICYT.png" alt='CONRICYT' title='CONRICYT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='http://www.ifai.org.mx/' target='_blank'>
+					<img loading='lazy' src="../static/noticia/interes/INAI.png" alt='INAI' title='INAI' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='http://consultapublicamx.inai.org.mx:8080/vut-web/?idSujetoObigadoParametro=10009&amp;idEntidadParametro=33&amp;idSectorParametro=21' target='_blank'>
+					<img loading='lazy' src="../static/noticia/interes/PNT.png" alt='PNT' title='PNT' class='img-fluid' />
+				</a>
+			</div>
+			
+			<div class='col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 text-center mb-3'>
+				<a href='https://www.tuxtepec.tecnm.mx/historia/Dir_Posgrado' target='_blank'>
+					<img loading='lazy' src="../static/noticia/interes/contraloria.png" alt='Dir_Posgrado' title='Dir_Posgrado' class='img-fluid' />
+				</a>
+			</div>
+	
+		</div>
+		
+		<br />
+
+	</div>
+	</div>
+<!-- Dirección y teléfono -->
+	<div id='desface_footer' style='display: none;'>
+	<footer class='border bg-tecnm footer'>
+		
+		<div class='row m-0 justify-content-center p-3'>
+			
+			<div class='h6 col-12 col-lg-3 text-center text-lg-left' style='line-height: 1.5;'>
+				
+				<p class='h5 font-weight-bold my-2 mt-lg-5'>
+					Dirección
+				</p>
+				<p>
+					Calzada Dr. Víctor Bravo Ahuja Num. 561, Col. Predio el Paraíso, C.P. 68350, San Juan Bautista Tuxtepec,Oaxaca
+				</p>
+				
+				<p class='h5 font-weight-bold mt-lg-5'>
+					Contacto
+				</p>
+				<p>
+					<div class='row'>
+						<div class='col-12'>
+							<p>Email: cyd_tuxtepec@tecnm.mx</p>
+						</div>
+						<div class='col-12'>
+							<p>Conmutador:  2878756191, 28752170, 2878751880 o 2878751044 Ext. 114</p>
+						</div>
+					</div>
+				</p>
+				
+			</div>
+        
+			<div class='h6 col-12 col-lg-3 text-center text-lg-left' style='line-height: 1.5;'>
+				<p class='h5 font-weight-bold my-2 mt-lg-5'>
+					Enlaces
+				</p>
+				<p>
+					<a style="color:#fff" href="http://portaltransparencia.gob.mx/buscador/search/search.do?method=begin">
+						Portal de Obligaciones de Transparencia
+					</a>
+					<br />
+                    <a style="color:#fff" href="http://inicio.ifai.org.mx/SitePages/ifai.aspx">INAI</a>
+					<br />
+		            <a style="color:#fff" href="mailto: cyd_tuxtepec@tecnm.mx">
+						Buzón de Sugerencias
+					</a>
+				</p>
+				
+				<p class='h5 font-weight-bold my-2'>
+					Número de visitas
+				</p>
+				
+			</div>
+		
+			<div class='h6 col-12 col-lg-6 '>
+				<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15170.139631747701!2d-96.1542564807017!3d18.09307316493281!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c3e686c7470de1%3A0x690a6c537368e656!2sTecNM%20-%20Campus%20Tuxtepec!5e0!3m2!1ses-419!2smx!4v1774467412427!5m2!1ses-419!2smx" width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+			
+			<div class='vh6 col-12 text-center' style='line-height: 1.5;'>
+				<!--© Copyright 2020 TecNM - Todos los Derechos Reservados-->
+				<br />
+				<a class='text-white' href='https://www.gob.mx/cms/uploads/attachment/file/328462/Proyecto_Aviso_Privacidad_TecNM_16052018.pdf' target='_blank'> Aviso de Privacidad </a>
+				<br />
+				Última actualización: 15/01/2025
+			</div>
+			
+		</div>
+		
+	</footer>
+	</div>
+	
+	<!-- Opciones de Accesibilidad -->
+	<script src="../static/noticia/assets/files/main/js/index.onload.js"></script>
+	
+	<!-- Twitter -->
+	<script id='twitter-wjs' src='https://platform.twitter.com/widgets.js'></script>
+	
+	<!-- Banner -->
+	<script src="../static/noticia/assets/web/assets/jquery/jquery.min.js"></script>
+	<script src="../static/noticia/assets/bootstrap/js/bootstrap.min.js"></script>
+	
+	<!-- Configuración de los carrucel -->
+	<script> 
+		$(document).on('ready', function () {
+		
+			$('.one-time').slick({
+              dots: true,
+              infinite: true,
+              speed: 500,
+              slidesToShow: 1,
+              adaptiveHeight: true,
+              adaptiveWidth: true,
+              autoplay: true,
+              autoplaySpeed: 6000,
+              arrows: false,
+              fade: true,
+              pauseOnHover: true
+			});
+
+			$('.center').slick({
+              dots: false,
+              infinite: true,
+              arrows: true,
+              autoplay: true,
+              autoplaySpeed: 4000,
+              centerMode: false,
+              centerPadding: '0px',
+              slidesToShow: 4,
+              responsive: [{
+                    breakpoint: 768,
+                    settings: {
+                        //arrows: false,
+                        centerMode: true,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                },{
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        centerMode: true,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                }
+              ]
+			});
+
+			$('.anexo').slick({
+              dots: false, // puntos
+              infinite: true, 
+              arrows: true, // flechas
+              autoplay: true,
+              autoplaySpeed: 3500,
+              slidesToShow: 4,
+              pauseOnHover: true,
+              responsive: [{
+                    breakpoint: 768,
+                    settings: {
+                        //arrows: false,
+                        slidesToShow: 2
+                    }
+                },{
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        centerPadding: '0px',
+                        slidesToShow: 2
+                    }
+                }
+              ]
+			});
+		});
+	</script>
+	
+	<script src="../static/noticia/js/noticarrusel/slick.js"></script>
+
+	<script src="https://framework-gb.cdn.gob.mx/gm/accesibilidad/js/gobmx-accesibilidad.min.js"></script>
+    
+	<!-- Menú Azul - Permite el desglose -->
+	<script src="../static/noticia/js/bootnavbar.js"></script>
+    <script>
+        $(function () {
+            $('#main_navbar').bootnavbar({
+                //option
+                //animation: false
+            });
+        })
+    </script>
+
+	<!-- GOB MX -->
+	<script
+	  src="https://cdn.tecnm.mx/files/main/Framework/gobmx-integration.js"
+	  data-tecnm-header="#barraGobmx"
+	  data-tecnm-footer="#footer2-7"
+	></script>
+	<script src="https://framework-gb.cdn.gob.mx/gobmx.js" defer></script>
+	
+  </body>
+</html>
